@@ -1,0 +1,1 @@
+var e=`https://api.samirpropayments.online`;export{e as t};
