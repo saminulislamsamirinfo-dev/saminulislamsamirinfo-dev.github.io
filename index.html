@@ -15,6 +15,8 @@
     <link rel="apple-touch-icon" href="/logo-circular-t.png" />
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="bn_BD" />
     <meta property="og:site_name" content="Samir Pro Payments" />
     <meta property="og:title" content="Samir Pro Payments — Payments to Your Own Number, Verified Automatically" />
     <meta property="og:description" content="Accept bKash, NAGAD, Rocket, Upay, UPI & Binance payments to your own number — auto-verified in seconds, 0% transaction fees, no merchant account needed. Secure · Fast · Flexible." />
@@ -72,6 +74,10 @@
           var stash = window.__SPP_PENDING_APP_THEME;
           appHint = (stash === 'dark' || stash === 'light') ? stash : null;
         }
+        /* Run 307: html lang follows the saved language pre-paint
+           (the React i18n provider re-asserts the same value on
+           mount), so BN visitors never get an en-tagged first paint. */
+        try { if (localStorage.getItem('spro_lang') === 'bn') document.documentElement.lang = 'bn'; } catch (e) { /* storage unavailable */ }
         var storedTheme = null;
         try { storedTheme = localStorage.getItem('spro_theme'); } catch (e) { /* storage unavailable */ }
         var wantDark = (appHint === 'dark') ||
@@ -173,7 +179,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
     <noscript><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" /></noscript>
-    <script type="module" crossorigin src="/assets/index-Cd8otyp6.js"></script>
+    <script type="module" crossorigin src="/assets/index-CR_wrGz7.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-QTnfLwEv.js">
     <link rel="modulepreload" crossorigin href="/assets/vendor-D_ZoKgCH.js">
     <link rel="modulepreload" crossorigin href="/assets/vendor-react-B0mYWzBt.js">
@@ -198,9 +204,20 @@
             </div>
           </div>
         </div>
+    <script>
+      /* Run 307: the checkout pre-paint loader speaks the saved
+         language too — BN customers opening a checkout link see
+         the Bengali title from the first frame, not after mount. */
+      try {
+        if (localStorage.getItem('spro_lang') === 'bn') {
+          var coTitle = document.querySelector('.co-title');
+          if (coTitle) coTitle.innerHTML = '<b>খুলছে</b> <em>Spro Payments</em>';
+        }
+      } catch (e) { /* storage unavailable — EN title stays */ }
+    </script>
     <div id="root"></div>
     <noscript>
-      <div class="boot-noscript">Samir Pro Payments needs JavaScript enabled to load. Please enable JavaScript in your browser and reload — or reach us on WhatsApp: <a href="https://wa.me/8801607804964">+880 1607-804964</a></div>
+      <div class="boot-noscript">Samir Pro Payments লোড হতে JavaScript চালু থাকা দরকার। ব্রাউজারে JavaScript চালু করে পেজটি আবার লোড করুন — অথবা WhatsApp-এ যোগাযোগ করুন: <a href="https://wa.me/8801607804964">+880 1607-804964</a><br />Samir Pro Payments needs JavaScript enabled to load. Please enable JavaScript in your browser and reload — or reach us on WhatsApp: <a href="https://wa.me/8801607804964">+880 1607-804964</a></div>
     </noscript>
     <script>
       /* Round 169: retire the checkout pre-paint loader the moment
