@@ -3,8 +3,12 @@ Allow: /
 Disallow: /adminspropay
 Disallow: /dashboard
 Disallow: /checkout
-Disallow: /invoice/
+Disallow: /invoice
 Disallow: /onboarding
 Disallow: /payment-success
+Disallow: /paypal-checkout
+Disallow: /reset-password
+Disallow: /app-login
+Disallow: /samirprobots/widget
 
 Sitemap: https://samirpropayments.online/sitemap.xml
