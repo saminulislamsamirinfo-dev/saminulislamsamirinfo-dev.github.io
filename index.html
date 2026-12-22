@@ -17,6 +17,13 @@
     <meta name="theme-color" content="#FDF9FC" />
     <meta name="application-name" content="Samir Pro Payments" />
     <meta name="apple-mobile-web-app-title" content="Samir Pro Payments" />
+    <!-- Run 327: iOS ignores the standard mobile-web-app-capable
+         below; without these, Add to Home Screen on iPhone opened
+         the site inside Safari chrome instead of standalone.
+         Status bar stays "default" (no overlay) so page content
+         never slides under the notch. -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <!-- Run 326: web app manifest (install / Add to Home Screen). -->
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="mobile-web-app-capable" content="yes" />
@@ -237,7 +244,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
     <noscript><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" /></noscript>
-    <script type="module" crossorigin src="/assets/index-DfMzyIbT.js"></script>
+    <script type="module" crossorigin src="/assets/index-Cq6dSojr.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-QTnfLwEv.js">
     <link rel="modulepreload" crossorigin href="/assets/vendor-D_ZoKgCH.js">
     <link rel="modulepreload" crossorigin href="/assets/vendor-react-B0mYWzBt.js">
