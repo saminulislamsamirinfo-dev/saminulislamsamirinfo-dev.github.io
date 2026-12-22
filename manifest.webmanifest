@@ -8,7 +8,7 @@
   "orientation": "portrait",
   "lang": "en",
   "dir": "ltr",
-  "description": "Accept bKash, NAGAD, Rocket, Upay, UPI & Binance payments to your own number — auto-verified in seconds, 0% transaction fees, no merchant account needed.",
+  "description": "Accept bKash, NAGAD, Rocket, Upay, UPI & Binance payments to your own number \u2014 auto-verified in seconds, 0% transaction fees, no merchant account needed.",
   "categories": [
     "finance",
     "business"
@@ -29,13 +29,27 @@
       "sizes": "720x1480",
       "type": "image/jpeg",
       "form_factor": "narrow",
-      "label": "Samir Pro Payments home — payments to your own number, verified automatically"
+      "label": "Samir Pro Payments home \u2014 payments to your own number, verified automatically"
     },
     {
       "src": "/screenshots/pricing-720x1480.jpg",
       "sizes": "720x1480",
       "type": "image/jpeg",
       "form_factor": "narrow",
+      "label": "Flat subscription pricing with 0% transaction fees"
+    },
+    {
+      "src": "/screenshots/home-1280x720.jpg",
+      "sizes": "1280x720",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "Samir Pro Payments home \u2014 payments to your own number, verified automatically"
+    },
+    {
+      "src": "/screenshots/pricing-1280x720.jpg",
+      "sizes": "1280x720",
+      "type": "image/jpeg",
+      "form_factor": "wide",
       "label": "Flat subscription pricing with 0% transaction fees"
     }
   ],
