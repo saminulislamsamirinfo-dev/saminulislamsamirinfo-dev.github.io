@@ -23,6 +23,22 @@
       "purpose": "any"
     }
   ],
+  "screenshots": [
+    {
+      "src": "/screenshots/home-720x1480.jpg",
+      "sizes": "720x1480",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Samir Pro Payments home — payments to your own number, verified automatically"
+    },
+    {
+      "src": "/screenshots/pricing-720x1480.jpg",
+      "sizes": "720x1480",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Flat subscription pricing with 0% transaction fees"
+    }
+  ],
   "related_applications": [
     {
       "platform": "play",
