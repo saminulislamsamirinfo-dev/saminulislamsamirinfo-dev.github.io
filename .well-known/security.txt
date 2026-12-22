@@ -1,0 +1,8 @@
+# Samir Pro Payments — security contact (RFC 9116)
+# Found a security issue? Please report it privately first.
+Contact: mailto:samirpropayment@gmail.com
+Contact: https://samirpropayments.online/support
+Expires: 2027-06-30T00:00:00.000Z
+Preferred-Languages: en, bn
+Canonical: https://samirpropayments.online/.well-known/security.txt
+Policy: https://samirpropayments.online/security
