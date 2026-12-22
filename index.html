@@ -121,7 +121,15 @@
         try {
           var langQ = new URLSearchParams(location.search).get('lang');
           if (langQ === 'bn' || langQ === 'en') localStorage.setItem('spro_lang', langQ);
-          if (localStorage.getItem('spro_lang') === 'bn') document.documentElement.lang = 'bn';
+          if (localStorage.getItem('spro_lang') === 'bn') {
+            document.documentElement.lang = 'bn';
+            /* Run 324: og:locale flips pre-paint too (RouteShell
+               re-asserts on mount + language switch). */
+            var ogLoc = document.querySelector('meta[property="og:locale"]');
+            var ogAlt = document.querySelector('meta[property="og:locale:alternate"]');
+            if (ogLoc) ogLoc.setAttribute('content', 'bn_BD');
+            if (ogAlt) ogAlt.setAttribute('content', 'en_US');
+          }
         } catch (e) { /* storage unavailable */ }
         var storedTheme = null;
         try { storedTheme = localStorage.getItem('spro_theme'); } catch (e) { /* storage unavailable */ }
@@ -224,7 +232,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
     <noscript><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" /></noscript>
-    <script type="module" crossorigin src="/assets/index-CaQi7Ic3.js"></script>
+    <script type="module" crossorigin src="/assets/index-C8pzL12c.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-QTnfLwEv.js">
     <link rel="modulepreload" crossorigin href="/assets/vendor-D_ZoKgCH.js">
     <link rel="modulepreload" crossorigin href="/assets/vendor-react-B0mYWzBt.js">
