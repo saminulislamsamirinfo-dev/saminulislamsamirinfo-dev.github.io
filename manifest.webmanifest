@@ -1,0 +1,64 @@
+{
+  "name": "Samir Pro Payments",
+  "short_name": "SamirProPayments",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "lang": "en",
+  "dir": "ltr",
+  "description": "Accept bKash, NAGAD, Rocket, Upay, UPI & Binance payments to your own number — auto-verified in seconds, 0% transaction fees, no merchant account needed.",
+  "categories": [
+    "finance",
+    "business"
+  ],
+  "theme_color": "#FDF9FC",
+  "background_color": "#FDF9FC",
+  "icons": [
+    {
+      "src": "/logo-circular-t.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Pricing",
+      "short_name": "Pricing",
+      "url": "/pricing",
+      "icons": [
+        {
+          "src": "/logo-circular-t.png",
+          "sizes": "512x512",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "API Docs",
+      "short_name": "API Docs",
+      "url": "/docs",
+      "icons": [
+        {
+          "src": "/logo-circular-t.png",
+          "sizes": "512x512",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Merchant Login",
+      "short_name": "Login",
+      "url": "/login",
+      "icons": [
+        {
+          "src": "/logo-circular-t.png",
+          "sizes": "512x512",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}
