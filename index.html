@@ -141,6 +141,28 @@
             var ogAlt = document.querySelector('meta[property="og:locale:alternate"]');
             if (ogLoc) ogLoc.setAttribute('content', 'bn_BD');
             if (ogAlt) ogAlt.setAttribute('content', 'en_US');
+            /* Run 358: BN display headings (.h-display/.h-section/
+               checkout .co-display) set in the self-hosted Li Sirajee
+               Sheikh face, but its @font-face lives in the app CSS
+               bundle — the browser only discovered the 111KB woff
+               after that CSS parsed and a heading rendered, so the
+               hero headline painted in the fallback Bengali face and
+               swapped (visible jump) on every cold BN visit. Preload
+               it from this pre-paint script so the download runs in
+               parallel with the JS/CSS bundles. BN only (EN visitors
+               never fetch it), and skipped on the console routes
+               whose headings never use the face. */
+            var bnPath = location.pathname;
+            if (bnPath.indexOf('/dashboard') !== 0 &&
+                bnPath.indexOf('/admin') !== 0) {
+              var fontPreload = document.createElement('link');
+              fontPreload.rel = 'preload';
+              fontPreload.as = 'font';
+              fontPreload.type = 'font/woff';
+              fontPreload.href = '/fonts/LiSirajeeSheikhUnicode-Regular.woff';
+              fontPreload.crossOrigin = 'anonymous';
+              document.head.appendChild(fontPreload);
+            }
           }
         } catch (e) { /* storage unavailable */ }
         var storedTheme = null;
@@ -244,7 +266,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
     <noscript><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" /></noscript>
-    <script type="module" crossorigin src="/assets/index-C3z_nHC4.js"></script>
+    <script type="module" crossorigin src="/assets/index-DFGLtVId.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-QTnfLwEv.js">
     <link rel="modulepreload" crossorigin href="/assets/vendor-D_ZoKgCH.js">
     <link rel="modulepreload" crossorigin href="/assets/vendor-react-B0mYWzBt.js">
@@ -252,7 +274,7 @@
     <link rel="modulepreload" crossorigin href="/assets/vendor-icons-cXqcT8h0.js">
     <link rel="modulepreload" crossorigin href="/assets/apiBase-BjCAFpKM.js">
     <link rel="stylesheet" crossorigin href="/assets/vendor-qcT314-W.css">
-    <link rel="stylesheet" crossorigin href="/assets/index-Cc-Jne9W.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-BcT19tXf.css">
   </head>
   <body>
     <div class="co-shell" id="co-shell" aria-hidden="true">
