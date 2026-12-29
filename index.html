@@ -163,6 +163,21 @@
               fontPreload.crossOrigin = 'anonymous';
               document.head.appendChild(fontPreload);
             }
+            /* Run 409: Hind Siliguri carries ALL Bengali body text,
+               but its stylesheet only loads async (media=print swap
+               below, Round 163) — on a cold BN visit the whole page
+               painted in the fallback Bengali face and swapped when
+               the font arrived, shifting every line. Load the Hind
+               stylesheet right here in the pre-paint script (BN
+               only) so its CSS + woff2 fetch in parallel with the
+               JS/CSS bundles and the swap lands before/at first
+               paint. EN visitors never fetch it; the async combined
+               link below stays for JetBrains Mono + the ৳ glyph. */
+            var hindCss = document.createElement('link');
+            hindCss.rel = 'stylesheet';
+            hindCss.href = 'https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap';
+            hindCss.setAttribute('data-hind-early', '1');
+            document.head.appendChild(hindCss);
           }
         } catch (e) { /* storage unavailable */ }
         var storedTheme = null;
@@ -266,7 +281,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
     <noscript><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" /></noscript>
-    <script type="module" crossorigin src="/assets/index-CKsqyEog.js"></script>
+    <script type="module" crossorigin src="/assets/index-DLn6yNon.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-QTnfLwEv.js">
     <link rel="modulepreload" crossorigin href="/assets/vendor-D_ZoKgCH.js">
     <link rel="modulepreload" crossorigin href="/assets/vendor-react-B0mYWzBt.js">
@@ -274,7 +289,7 @@
     <link rel="modulepreload" crossorigin href="/assets/vendor-icons-cXqcT8h0.js">
     <link rel="modulepreload" crossorigin href="/assets/apiBase-BjCAFpKM.js">
     <link rel="stylesheet" crossorigin href="/assets/vendor-qcT314-W.css">
-    <link rel="stylesheet" crossorigin href="/assets/index-Ce-bY_Eq.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-WwVtDDkR.css">
   </head>
   <body>
     <div class="co-shell" id="co-shell" aria-hidden="true">
