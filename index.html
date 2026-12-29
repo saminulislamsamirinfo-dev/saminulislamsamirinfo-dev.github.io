@@ -179,6 +179,32 @@
             hindCss.setAttribute('data-hind-early', '1');
             document.head.appendChild(hindCss);
           }
+          /* Run 410: JetBrains Mono (--mono: checkout/dashboard/admin
+             IDs, amounts, code) also only loads via the async
+             media=print link below, so on cold opens of the routes
+             where IDs/code are the primary content they painted in
+             the fallback mono face and swapped width when JetBrains
+             arrived. Inject its stylesheet here, pre-paint, on those
+             routes only (both languages) so CSS + woff2 fetch in
+             parallel with the bundles. Other routes keep the async
+             link exactly as before; no extra font bytes anywhere —
+             the async combined link already fetched this family. */
+          var monoPath = location.pathname;
+          if (monoPath.indexOf('/checkout') === 0 ||
+              monoPath.indexOf('/paypal-checkout') === 0 ||
+              monoPath.indexOf('/dashboard') === 0 ||
+              monoPath.indexOf('/adminspropay') === 0 ||
+              monoPath.indexOf('/integration') === 0 ||
+              monoPath.indexOf('/docs') === 0 ||
+              monoPath.indexOf('/demo') === 0 ||
+              monoPath.indexOf('/invoice') === 0 ||
+              monoPath.indexOf('/onboarding') === 0) {
+            var monoCss = document.createElement('link');
+            monoCss.rel = 'stylesheet';
+            monoCss.href = 'https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap';
+            monoCss.setAttribute('data-mono-early', '1');
+            document.head.appendChild(monoCss);
+          }
         } catch (e) { /* storage unavailable */ }
         var storedTheme = null;
         try { storedTheme = localStorage.getItem('spro_theme'); } catch (e) { /* storage unavailable */ }
@@ -281,7 +307,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
     <noscript><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" /></noscript>
-    <script type="module" crossorigin src="/assets/index-DLn6yNon.js"></script>
+    <script type="module" crossorigin src="/assets/index-DZned_Ab.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-QTnfLwEv.js">
     <link rel="modulepreload" crossorigin href="/assets/vendor-D_ZoKgCH.js">
     <link rel="modulepreload" crossorigin href="/assets/vendor-react-B0mYWzBt.js">
@@ -289,7 +315,7 @@
     <link rel="modulepreload" crossorigin href="/assets/vendor-icons-cXqcT8h0.js">
     <link rel="modulepreload" crossorigin href="/assets/apiBase-BjCAFpKM.js">
     <link rel="stylesheet" crossorigin href="/assets/vendor-qcT314-W.css">
-    <link rel="stylesheet" crossorigin href="/assets/index-WwVtDDkR.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-Bz3O_ioZ.css">
   </head>
   <body>
     <div class="co-shell" id="co-shell" aria-hidden="true">
